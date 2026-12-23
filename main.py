@@ -8,7 +8,7 @@ import config
 
 
 # Основные роутеры
-from main_routers import base_router, router_admin, free_router
+from main_routers import base_router, admin_router, free_router
 
 # Роутеры для решения задач
 from problem_routers import info_router, router_sti, router_evo, router_atom
@@ -17,7 +17,7 @@ from problem_routers import info_router, router_sti, router_evo, router_atom
 from joy_routers import router_coding, router_verbs, router_lolgen, router_val
 
 
-ROUTERS = [base_router, router_admin]  # Основные роутеры
+ROUTERS = [base_router, admin_router]  # Основные роутеры
 ROUTERS += [info_router, router_lolgen, router_val, router_sti, router_coding]  # Развлекательные роутеры и решение задач
 ROUTERS += [router_evo, router_atom, router_verbs]  # Роутеры, которые имеют FSM
 ROUTERS += [free_router,]  # Обработчик пустых сообщений
