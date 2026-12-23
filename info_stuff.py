@@ -44,8 +44,8 @@ async def start_handler(msg: Message, command: CommandObject, bot: Bot):  # Пе
                 for i in range(4, len(result), 4):
                     line_1 += '.' + result[i:i + 4]
                     line_2 += (' ' if i != 0 and (i // 4) % 2 == 0 else '') + hex(int(result[i:i + 4], 2))[2:].upper()
-                result = ("bin: " + line_1, "hex: " + line_2)
-                await user.log(f"Command /numeral: перевод числа {num} в {use}:", *result)
+                result = '\n'.join(("bin: " + line_1, "hex: " + line_2))
+                await user.log(f"Command /numeral: перевод числа {num} в {use}:", result)
             except Exception as e:
                 await msg.reply("Нужно ввести число и его систему счисления")
                 await user.log("Command /numeral: пользователь передал некорректные аргументы:", *repr(e).split("\n"), "Запрос: " + command.args)
