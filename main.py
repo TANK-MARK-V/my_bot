@@ -8,27 +8,19 @@ import config
 
 
 # Основные роутеры
-from base_handlers import base_router as base
-from admin import router_admin as admin
-from free_handler import free_router as free
+from main_routers import base_router, admin_router, free_router
 
 # Роутеры для решения задач
-from info_stuff import info_router as info
-from STI_bot import router_sti as sti
-from EVO_bot import router_evo as evo
-from ATOM import router_atom as atom
+from problem_routers import info_router, router_sti, router_evo, router_atom
 
 # Развлекательные роутеры
-from lolgen_bot import router_lolgen as lolgen
-from coding_bot import router_coding as coding
-from irregular_verbs import router_verbs as verbs
-from valent import router_val as val
+from joy_routers import router_coding, router_verbs, router_lolgen, router_val
 
 
-ROUTERS = [base, admin]  # Основные роутеры
-ROUTERS += [info, lolgen, val, sti, coding]  # Развлекательные роутеры и решение задач
-ROUTERS += [evo, atom, verbs]  # Роутеры, которые имеют FSM
-ROUTERS += [free,]  # Обработчик пустых сообщений
+ROUTERS = [base_router, admin_router]  # Основные роутеры
+ROUTERS += [info_router, router_lolgen, router_val, router_sti, router_coding]  # Развлекательные роутеры и решение задач
+ROUTERS += [router_evo, router_atom, router_verbs]  # Роутеры, которые имеют FSM
+ROUTERS += [free_router,]  # Обработчик пустых сообщений
 
 
 async def main():

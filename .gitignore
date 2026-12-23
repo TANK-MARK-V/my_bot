@@ -4,4 +4,4 @@
 /errors
 /data
 /daily_logs
-/__pycache__
+*.pyc
